@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useDemo } from '@/contexts/DemoContext';
-import { Sparkles } from 'lucide-react';
+import { Briefcase } from 'lucide-react';
 
 export function SetupModal() {
   const { isSetupComplete, completeSetup } = useDemo();
@@ -25,13 +25,13 @@ export function SetupModal() {
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
-              <Sparkles className="w-6 h-6 text-white" />
+            <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-200/50">
+              <Briefcase className="w-6 h-6 text-white" />
             </div>
             <div>
-              <DialogTitle className="text-xl">Configuration de la démo</DialogTitle>
+              <DialogTitle className="text-xl">Nouvelle mission</DialogTitle>
               <DialogDescription>
-                Personnalisez la mission pour votre présentation
+                Configurez les détails de votre mission de recrutement
               </DialogDescription>
             </div>
           </div>
@@ -39,7 +39,7 @@ export function SetupModal() {
 
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div className="space-y-2">
-            <Label htmlFor="mission">Nom de la mission</Label>
+            <Label htmlFor="mission">Intitulé du poste</Label>
             <Input
               id="mission"
               value={missionName}
@@ -50,7 +50,7 @@ export function SetupModal() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="client">Nom du client</Label>
+            <Label htmlFor="client">Client</Label>
             <Input
               id="client"
               value={clientName}
@@ -60,8 +60,8 @@ export function SetupModal() {
             />
           </div>
 
-          <Button type="submit" className="w-full h-11 bg-indigo-600 hover:bg-indigo-700">
-            Lancer la démo
+          <Button type="submit" className="w-full h-11 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700">
+            Créer la mission
           </Button>
         </form>
       </DialogContent>
